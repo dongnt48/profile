@@ -19,15 +19,23 @@ test('contact and CV projects retain source details alongside the supplied onlin
     expect(cv[language].projects[2].tech).not.toContain('Vitest');
     expect(cv[language].projects[3].tech).not.toContain('Vitest');
   }
-  expect(getProjects('en').map(p => p.id)).toEqual(['donbotify', 'logistics-crm', 'approvegram', 'edu-crm', 'mot-ngay-di-chua']);
+  expect(getProjects('en').map(p => p.id)).toEqual(['donbotify', 'edu-crm', 'approvegram', 'logistics-crm', 'mot-ngay-di-chua']);
+  for (const language of ['en', 'vi'] as const) {
+    for (const source of cv[language].projects) {
+      const project = getProjects(language).find(p => p.id === source.id)!;
+      expect(project.title).toBe(source.title);
+      expect(project.liveUrl).toBe(source.liveUrl);
+      expect(readFileSync(`public${project.previewImage}`).byteLength).toBeGreaterThan(1000);
+    }
+  }
   for (const language of ['en', 'vi'] as const) {
     const temple = getProjects(language).find(project => project.id === 'mot-ngay-di-chua')!;
     expect(temple.category).toBe('3D');
     expect(temple.liveUrl).toBe('https://1ngaydichua.modoha.io.vn/');
     expect(readFileSync(`public${temple.previewImage}`).byteLength).toBeGreaterThan(1000);
   }
-  expect(getProfile('vi').location).toBe('An Giang / TP. Hồ Chí Minh');
-  expect(getProfile('en').location).toBe('An Giang / Ho Chi Minh City');
+  expect(getProfile('vi').location).toBe('Cần Thơ / TP. Hồ Chí Minh');
+  expect(getProfile('en').location).toBe('Can Tho / Ho Chi Minh City');
 });
 test('Vietnamese public CV is unchanged and English export has matching content blocks', () => {
   const original = readFileSync('CV_NguyenThanhDong_Senior_Backend.html', 'utf8');

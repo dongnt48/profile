@@ -19,9 +19,9 @@ test('phone reveals experience on scroll and preserves position when reopening',
   const app = page.locator('[data-window="experience"]');
   const body = app.locator('.window-body');
   await expect(body).toHaveAttribute('data-reveal-active', 'true');
-  const first = app.locator('.experience-project-heading').first();
+  const first = app.locator('.experience-job-heading').first();
   await expect(first).toHaveAttribute('data-scroll-reveal', 'shown');
-  const nextJob = app.locator('.experience-entry').nth(1).locator('.experience-job-heading');
+  const nextJob = app.locator('.experience-entry').last().locator('.experience-job-heading');
   await expect(nextJob).toHaveAttribute('data-scroll-reveal', 'pending');
   await expect(nextJob).toHaveCSS('opacity', '0');
   await nextJob.scrollIntoViewIfNeeded();
@@ -81,14 +81,14 @@ test('reduced motion reveals all content immediately and responds to preference 
   const body = app.locator('.window-body');
   await expect(body).not.toHaveAttribute('data-reveal-active');
   await expect(app.locator('[data-scroll-reveal]')).toHaveCount(0);
-  await expect(app.locator('.experience-bullets > li').last()).toHaveCSS('opacity', '1');
+  await expect(app.locator('.experience-job-heading').last()).toHaveCSS('opacity', '1');
   await expect(app.locator('.experience-heading .text-word').first()).toHaveCSS('opacity', '1');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(body).toHaveAttribute('data-reveal-active', 'true');
-  await expect(app.locator('.experience-bullets > li').last()).toHaveAttribute('data-scroll-reveal', 'pending');
+  await expect(app.locator('.experience-job-heading').last()).toHaveAttribute('data-scroll-reveal', 'pending');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(body).not.toHaveAttribute('data-reveal-active');
-  await expect(app.locator('.experience-bullets > li').last()).toHaveCSS('opacity', '1');
+  await expect(app.locator('.experience-job-heading').last()).toHaveCSS('opacity', '1');
 });
 
 test('intro text reveals word by word while retaining the full readable text', async ({ page }) => {

@@ -31,12 +31,14 @@ try {
      const bullets = [...el.querySelectorAll('li')];
      const tech = bullets.find(li => /^(Tech Stack|C\u00f4ng ngh\u1ec7):/u.test(text(li)));
      const features = bullets.filter(li => li !== tech).map(text);
-     return { title: text(el.querySelector('.project-title > span')), description: features[0] || '', tech: text(tech).replace(/^(Tech Stack|C\u00f4ng ngh\u1ec7):\s*/u, '').replace(/\.$/, ''), features };
+     const title = text(el.querySelector('.project-title > span'));
+     const id = /DonBotify/i.test(title) ? 'donbotify' : /EDU CRM/i.test(title) ? 'edu-crm' : /ApproveGram/i.test(title) ? 'approvegram' : /Logistics/i.test(title) ? 'logistics-crm' : '';
+     return { id, title, liveUrl: el.querySelector('.project-website')?.getAttribute('href') || '', description: features[0] || '', tech: text(tech).replace(/^(Tech Stack|C\u00f4ng ngh\u1ec7):\s*/u, '').replace(/\.$/, ''), features };
     }),
     experience: [...document.querySelectorAll('.job-block, .job-entry')].map(el => ({ role: text(el.querySelector('.job-role')), company: text(el.querySelector('.job-company')), period: text(el.querySelector('.job-date')), achievements: [...el.querySelectorAll(':scope > ul > li')].map(text) })),
    };
   });
-  if (!data.profile.name || !data.summary.length || data.skills.length !== 6 || data.projects.length !== 4 || data.experience.length !== 5 || data.projects.some(p => !p.tech)) throw new Error(`Incomplete CV extraction: ${source}`);
+  if (!data.profile.name || !data.summary.length || data.skills.length !== 6 || data.projects.length !== 4 || data.experience.length !== 5 || data.projects.some(p => !p.tech || !p.id) || new Set(data.projects.map(p => p.id)).size !== 4) throw new Error(`Incomplete CV extraction: ${source}`);
   fs.mkdirSync('src/data/cv', { recursive: true });
   fs.mkdirSync('public/cv', { recursive: true });
   fs.writeFileSync(`src/data/cv/${language}.json`, JSON.stringify(data, null, 2) + '\n');

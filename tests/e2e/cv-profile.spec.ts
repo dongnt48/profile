@@ -22,13 +22,13 @@ test('English CV content switches to Vietnamese in existing windows and persists
   const about = page.locator('[data-window="about"]');
   await expect(about).toContainText(en.profile.name);
   await expect(about).toContainText(en.summary[0]);
-  await expect(about).toContainText('An Giang / Ho Chi Minh City');
+  await expect(about).toContainText(en.profile.location);
   await expect(page.getByRole('link', { name: 'View CV' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Tiếng Việt', exact: true }).click();
   await expect(about).toHaveAttribute('aria-label', 'Giới thiệu');
   await expect(about).toContainText(vi.profile.name);
   await expect(about).toContainText(vi.summary[0]);
-  await expect(about).toContainText('An Giang / TP. Hồ Chí Minh');
+  await expect(about).toContainText(vi.profile.location);
   await expect(page.getByRole('link', { name: 'Xem CV' })).toHaveCount(0);
   await page.reload();
   await page.getByRole('button', { name: /^Mở hồ sơ/ }).click();
@@ -55,21 +55,30 @@ test('English CV content switches to Vietnamese in existing windows and persists
   await expect(contact.getByRole('link', { name: 'TikTok', exact: true })).toHaveAttribute('href', en.profile.links[1].url);
   await page.getByRole('button', { name: 'Open Experience', exact: true }).click();
   const experience = page.locator('[data-window="experience"]');
-  await expect(experience.locator('.experience-project')).toHaveCount(4);
-  await expect(experience.locator('a, .experience-app button')).toHaveCount(0);
-  for (const project of en.projects) {
-    await expect(experience.getByRole('heading', { name: project.title, exact: true })).toBeVisible();
-    for (const feature of project.features) await expect(experience).toContainText(feature);
-  }
+  await expect(experience.locator('.experience-card[open]')).toHaveCount(0);
+  const freelance = experience.locator('.experience-card').first();
+  await freelance.locator('summary').click();
+  await expect(freelance.locator('.experience-project')).toHaveCount(en.projects.length);
+  await expect(freelance).toContainText(en.projects[0].features[0]);
+  await expect(freelance.locator('.experience-details')).toBeVisible();
+  await freelance.locator('summary').click();
+  await expect(freelance.locator('.experience-details')).toBeHidden();
+  const innocom = experience.locator('.experience-card').nth(1);
+  await innocom.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(innocom.locator('.experience-details')).toBeVisible();
+  await expect(innocom).toContainText(en.experience[1].achievements[0]);
   for (const job of en.experience) {
     if (job.company) await expect(experience).toContainText(job.company);
     await expect(experience).toContainText(job.period);
-    for (const achievement of job.achievements.filter(text => !text.startsWith('Tech Stack:'))) await expect(experience).toContainText(achievement);
+    await expect(experience.getByRole('heading', { name: job.role, exact: true }).first()).toBeVisible();
   }
   await page.getByRole('button', { name: 'Tiếng Việt', exact: true }).click();
-  for (const project of vi.projects) {
-    await expect(experience.getByRole('heading', { name: project.title, exact: true })).toBeVisible();
-    for (const feature of project.features) await expect(experience).toContainText(feature);
+  await expect(innocom).toHaveAttribute('open', '');
+  await expect(innocom).toContainText(vi.experience[1].achievements[0]);
+  for (const job of vi.experience) {
+    await expect(experience).toContainText(job.period);
+    await expect(experience.getByRole('heading', { name: job.role, exact: true }).first()).toBeVisible();
   }
   expect(errors).toEqual([]);
 });
@@ -79,7 +88,7 @@ test('language controls and CV remain usable on mobile', async ({ page }) => {
   await page.getByRole('button', { name: 'Open Tech stack', exact: true }).click();
   await page.getByRole('button', { name: 'Tiếng Việt', exact: true }).click();
   await expect(page.locator('[data-window="skills"]')).toContainText('Cơ sở dữ liệu');
-  await expect(page.locator('[data-window="skills"]')).toContainText('PHP (Laravel, CodeIgniter, Vtiger Core)');
+  await expect(page.locator('[data-window="skills"]')).toContainText('PHP (Vtiger Core, CodeIgniter, Laravel)');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.screenshot({ path: 'docs/screenshots/profile-vi-mobile.png' });
   await page.goto('/cv/NguyenThanhDong-EN.html');

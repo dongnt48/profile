@@ -4,7 +4,7 @@
     "role": "Software Developer",
     "email": "dongnt48@gmail.com",
     "phone": "0847793939",
-    "location": "An Giang / TP. Hồ Chí Minh",
+    "location": "Cần Thơ / TP. Hồ Chí Minh",
     "availability": "Remote / On-site",
     "links": [
       {
@@ -23,7 +23,7 @@
   "skills": [
     {
       "group": "Backend",
-      "text": "Node.js, NestJS (RESTful API), PHP (Laravel, CodeIgniter, Vtiger Core)."
+      "text": "PHP (Vtiger Core, CodeIgniter, Laravel). Node.js, NestJS (RESTful API)."
     },
     {
       "group": "Frontend",
@@ -48,7 +48,9 @@
   ],
   "projects": [
     {
-      "title": "DonBotify — Nền tảng SaaS Trợ lý ảo AI & Chăm sóc khách hàng Đa kênh",
+      "id": "donbotify",
+      "title": "DonBotify — SaaS Chatbot AI đa kênh",
+      "liveUrl": "https://donbotify.online/",
       "description": "Xây dựng kiến trúc quản lý nhiều cửa hàng và chatbot với cấu hình, dữ liệu và kho kiến thức độc lập.",
       "tech": "NestJS REST API, Next.js, PostgreSQL, Redis, Socket.IO",
       "features": [
@@ -59,7 +61,36 @@
       ]
     },
     {
-      "title": "CRM Logistics tích hợp AI Agent (R&D)",
+      "id": "edu-crm",
+      "title": "EDU CRM — Hệ thống Quản lý Tuyển sinh",
+      "liveUrl": "https://crmedu.modoha.io.vn/",
+      "description": "Phát triển các module quản lý tuyển sinh: Leads, lịch chăm sóc, học viên, phụ huynh, lớp học, ghi danh, chuyển lớp và thanh toán học phí.",
+      "tech": "NestJS, Next.js, PostgreSQL, Redis, Prisma, Tailwind CSS, shadcn/ui, Docker, Nginx",
+      "features": [
+        "Phát triển các module quản lý tuyển sinh: Leads, lịch chăm sóc, học viên, phụ huynh, lớp học, ghi danh, chuyển lớp và thanh toán học phí.",
+        "Xây dựng cơ chế phân công tư vấn, chống trùng lead, thông báo tự động và xử lý hàng đợi bất đồng bộ với BullMQ & Redis.",
+        "Phát triển hệ thống phân quyền RBAC, nhật ký đăng nhập, báo cáo thống kê và xuất dữ liệu Excel.",
+        "Xây dựng cơ chế xác thực bằng JWT, triển khai Refresh Token xoay vòng và băm token trước khi lưu trữ."
+      ]
+    },
+    {
+      "id": "approvegram",
+      "title": "ApproveGram — Quản lý nhân sự & Phê duyệt (R&D)",
+      "liveUrl": "http://approve.modoha.io.vn/",
+      "description": "Thiết kế và phát triển các module HRM: quản lý nhân viên, phòng ban, ca làm việc, giao việc, báo cáo ngày và chấm công qua Webhook.",
+      "tech": "NestJS, React, PostgreSQL, Prisma, Telegram Bot & Mini App",
+      "features": [
+        "Thiết kế và phát triển các module HRM: quản lý nhân viên, phòng ban, ca làm việc, giao việc, báo cáo ngày và chấm công qua Webhook.",
+        "Xây dựng Workflow Engine hỗ trợ cấu hình quy trình trực quan bằng các node, điều kiện rẽ nhánh, phê duyệt nhiều bước, gửi thông báo và cập nhật dữ liệu nghiệp vụ.",
+        "Phát triển module tính lương dựa trên dữ liệu chấm công, tăng ca, phụ cấp và khấu trừ.",
+        "Tích hợp Telegram Bot và Mini App, hỗ trợ nhân viên chấm công, gửi yêu cầu, quản lý công việc, tra cứu phiếu lương và tương tác trực tiếp với các bước phê duyệt.",
+        "Thiết kế phân quyền RBAC, bảo mật JWT + Argon2 và Rate Limiting."
+      ]
+    },
+    {
+      "id": "logistics-crm",
+      "title": "CRM Logistics tích hợp AI (R&D)",
+      "liveUrl": "https://crmlogistics.modoha.io.vn/",
       "description": "Phát triển các module quản lý khách hàng, Sales Pipeline, báo giá, booking, chứng từ, vận chuyển và thanh toán.",
       "tech": "NestJS, Next.js, PostgreSQL, Redis, Prisma, LangGraph, Docker, Nginx",
       "features": [
@@ -70,29 +101,6 @@
         "Xây dựng Knowledge Base ứng dụng RAG, Embedding và Vector Search để truy xuất dữ liệu phục vụ AI.",
         "Sử dụng LangGraph điều phối các bước xử lý của AI Agent, kết hợp cơ chế phân quyền và xác nhận trước khi thực hiện thao tác thay đổi dữ liệu.",
         "Ứng dụng Background Jobs và Queue Workers để xử lý các tác vụ bất đồng bộ."
-      ]
-    },
-    {
-      "title": "ApproveGram — Hệ thống Quản trị Nhân sự & Phê duyệt Quy trình (R&D)",
-      "description": "Thiết kế và phát triển các module HRM: quản lý nhân viên, phòng ban, ca làm việc, giao việc, báo cáo ngày và chấm công qua Webhook.",
-      "tech": "NestJS, React, PostgreSQL, Prisma, Telegram Bot & Mini App, Swagger",
-      "features": [
-        "Thiết kế và phát triển các module HRM: quản lý nhân viên, phòng ban, ca làm việc, giao việc, báo cáo ngày và chấm công qua Webhook.",
-        "Xây dựng Workflow Engine hỗ trợ cấu hình quy trình trực quan bằng các node, điều kiện rẽ nhánh, phê duyệt nhiều bước, gửi thông báo và cập nhật dữ liệu nghiệp vụ.",
-        "Phát triển module tính lương dựa trên dữ liệu chấm công, tăng ca, phụ cấp và khấu trừ.",
-        "Tích hợp Telegram Bot và Mini App, hỗ trợ nhân viên chấm công, gửi yêu cầu, quản lý công việc, tra cứu phiếu lương và tương tác trực tiếp với các bước phê duyệt.",
-        "Thiết kế phân quyền RBAC, bảo mật JWT + Argon2 và Rate Limiting."
-      ]
-    },
-    {
-      "title": "EDU CRM — Hệ thống Quản lý Tuyển sinh",
-      "description": "Phát triển các module quản lý tuyển sinh: Leads, lịch chăm sóc (Follow-ups), học viên, phụ huynh, lớp học, ghi danh, chuyển lớp và thanh toán học phí.",
-      "tech": "NestJS, Next.js, PostgreSQL, Redis, Prisma, Tailwind CSS, shadcn/ui, Docker, Nginx",
-      "features": [
-        "Phát triển các module quản lý tuyển sinh: Leads, lịch chăm sóc (Follow-ups), học viên, phụ huynh, lớp học, ghi danh, chuyển lớp và thanh toán học phí.",
-        "Xây dựng cơ chế phân công tư vấn, chống trùng lead, thông báo tự động và xử lý hàng đợi bất đồng bộ với BullMQ & Redis.",
-        "Phát triển hệ thống phân quyền RBAC, nhật ký đăng nhập (Login Logs), báo cáo thống kê và xuất dữ liệu Excel (ExcelJS).",
-        "Thiết kế bảo mật JWT với Refresh Token xoay vòng (Argon2, Helmet)."
       ]
     }
   ],
@@ -148,7 +156,7 @@
       "achievements": [
         "Nghiên cứu và triển khai dự án “Hệ thống Giám sát & Điều khiển Vườn thông minh (HydroGarden)”.",
         "Thu thập dữ liệu cảm biến đa thông số (nhiệt độ, độ ẩm, ánh sáng, độ ẩm đất) lưu trữ cơ sở dữ liệu; xây dựng ứng dụng web điều khiển từ xa các thiết bị phần cứng (bơm nước, đèn quang hợp, van servo).",
-        "Ứng dụng giao thức MQTT phục vụ trao đổi dữ liệu tốc độ cao, tích hợp tính năng cập nhật firmware từ xa (OTA) không cần can thiệp thủ công vào thiết bị.",
+        "Ứng dụng MQTT để trao đổi dữ liệu cảm biến bằng giao thức nhẹ, tích hợp tính năng cập nhật firmware từ xa (OTA) không cần can thiệp thủ công vào thiết bị.",
         "Công nghệ: MQTT, Arduino IDE/C++, Node.js, JavaScript, MySQL, REST API."
       ]
     }

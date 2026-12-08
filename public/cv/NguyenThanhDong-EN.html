@@ -187,13 +187,13 @@
     .skills-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 3px;
+      gap: 4px;
       font-size: 11.6px;
     }
 
     .skill-row {
       display: flex;
-      line-height: 1.35;
+      line-height: 1.42;
     }
 
     .skill-cat {
@@ -248,9 +248,9 @@
     .project-card {
       background: #fafafa;
       border-left: 3px solid var(--primary-light);
-      padding: 4px 9px;
+      padding: 6px 9px;
       border-radius: 0 4px 4px 0;
-      margin: 4px 0;
+      margin: 6px 0;
     }
 
     .project-title {
@@ -265,14 +265,14 @@
 
     ul.bullet-list {
       padding-left: 16px;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     ul.bullet-list li {
-      margin-bottom: 1.8px;
+      margin-bottom: 2.8px;
       color: var(--text-muted);
       font-size: 11.4px;
-      line-height: 1.35;
+      line-height: 1.42;
     }
 
     ul.bullet-list li strong {
@@ -290,6 +290,25 @@
       color: var(--text-light);
       border-top: 1px solid var(--border);
       padding-top: 5px;
+    }
+    .project-title {
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+    }
+    .project-title > span {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .project-website {
+      flex: 0 0 auto;
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #475569;
+      white-space: nowrap;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -312,7 +331,7 @@
         <div class="contact-row">
           <div class="contact-item">📧 <a href="mailto:dongnt48@gmail.com">dongnt48@gmail.com</a></div>
           <div class="contact-item">📱 <strong>0847793939</strong></div>
-          <div class="contact-item">📍 An Giang / Ho Chi Minh City (Remote / On-site)</div>
+          <div class="contact-item">📍 Can Tho / Ho Chi Minh City (Remote / On-site)</div>
         </div>
         <div class="contact-row">
           <div class="contact-item">🌐 Profile: <a href="https://profile.modoha.io.vn" target="_blank">profile.modoha.io.vn</a></div>
@@ -338,7 +357,7 @@
       <div class="skills-grid">
         <div class="skill-row">
           <span class="skill-cat">Backend:</span>
-          <span class="skill-val">Node.js, NestJS (RESTful API), PHP (Laravel, CodeIgniter, Vtiger Core).</span>
+          <span class="skill-val">PHP (Vtiger Core, CodeIgniter, Laravel). Node.js, NestJS (RESTful API).</span>
         </div>
         <div class="skill-row">
           <span class="skill-cat">Frontend:</span>
@@ -378,7 +397,8 @@
         <!-- Project 1: DonBotify -->
         <div class="project-card">
           <div class="project-title">
-            <span>DonBotify — Omnichannel AI Chatbot &amp; Customer Support SaaS</span>
+            <span>DonBotify — Omnichannel AI Chatbot SaaS</span>
+            <a class="project-website" href="https://donbotify.online/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">donbotify.online</a>
           </div>
           <ul class="bullet-list">
             <li>Architected a multi-shop and multi-chatbot platform with isolated configurations, data, and knowledge bases.</li>
@@ -389,27 +409,26 @@
           </ul>
         </div>
 
-        <!-- Project 2: CRM Logistics with AI Agent -->
-        <div class="project-card">
-          <div class="project-title">
-            <span>CRM Logistics with AI Agent Integration <span style="font-weight: 500; color: var(--text-light);">(R&amp;D)</span></span>
+      <!-- Project 2: EDU CRM -->
+      <div class="project-card">
+        <div class="project-title">
+          <span>EDU CRM — Admissions Management System</span>
+            <a class="project-website" href="https://crmedu.modoha.io.vn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">crmedu.modoha.io.vn</a>
           </div>
-          <ul class="bullet-list">
-            <li>Developed modules for customer management, Sales Pipeline, quotations, bookings, shipping documents, freight tracking, and payments.</li>
-            <li>Built interconnected business workflows across sales, operations, and accounting departments.</li>
-            <li>Implemented RBAC authorization, Audit Logs, Dashboards, and KPI reporting.</li>
-            <li>Integrated AI Agent with the CRM system to support data queries and execute operational tasks via Tool Calling.</li>
-            <li>Built a Knowledge Base using RAG, Embedding, and Vector Search for AI data retrieval.</li>
-            <li>Orchestrated AI Agent steps using LangGraph, combined with permission checks and confirmation before executing data mutations.</li>
-            <li>Applied Background Jobs and Queue Workers to process asynchronous tasks.</li>
-            <li><strong>Tech Stack:</strong> NestJS, Next.js, PostgreSQL, Redis, Prisma, LangGraph, Docker, Nginx.</li>
-          </ul>
-        </div>
+        <ul class="bullet-list">
+          <li>Developed admissions management modules: Leads, Follow-up schedules, students, parents, classes, enrollments, class transfers, and tuition payments.</li>
+          <li>Built counselor assignment, lead deduplication, automated notifications, and asynchronous queue processing with BullMQ &amp; Redis.</li>
+          <li>Implemented RBAC permissions, Login Logs, statistical reports, and Excel export.</li>
+          <li>Implemented JWT authentication with refresh token rotation and token hashing before storage.</li>
+          <li><strong>Tech Stack:</strong> NestJS, Next.js, PostgreSQL, Redis, Prisma, Tailwind CSS, shadcn/ui, Docker, Nginx.</li>
+        </ul>
+      </div>
 
         <!-- Project 3: ApproveGram -->
         <div class="project-card">
           <div class="project-title">
-            <span>ApproveGram — HRM &amp; Workflow Approval System <span style="font-weight: 500; color: var(--text-light);">(R&amp;D)</span></span>
+            <span>ApproveGram — HRM &amp; Approvals <span style="font-weight: 500; color: var(--text-light);">(R&amp;D)</span></span>
+            <a class="project-website" href="http://approve.modoha.io.vn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">approve.modoha.io.vn</a>
           </div>
           <ul class="bullet-list">
             <li>Designed and developed HRM modules: employees, departments, work shifts, task assignment, daily reports, and Webhook-based attendance tracking.</li>
@@ -417,9 +436,10 @@
             <li>Developed payroll calculation module based on attendance records, overtime, allowances, and deductions.</li>
             <li>Integrated Telegram Bot and Mini App enabling staff to check in, submit requests, manage tasks, view payslips, and interact directly with approval steps.</li>
             <li>Designed RBAC permissions, JWT + Argon2 security, and Rate Limiting.</li>
-            <li><strong>Tech Stack:</strong> NestJS, React, PostgreSQL, Prisma, Telegram Bot &amp; Mini App, Swagger.</li>
+            <li><strong>Tech Stack:</strong> NestJS, React, PostgreSQL, Prisma, Telegram Bot &amp; Mini App.</li>
           </ul>
         </div>
+
 
       </div>
     </section>
@@ -434,19 +454,23 @@
   <div class="page page-break">
     <section class="section" style="margin-top: 0;">
 
-      <!-- Project 4: EDU CRM -->
-      <div class="project-card" style="margin-top: 0; margin-bottom: 12px;">
-        <div class="project-title">
-          <span>EDU CRM — Admissions Management System</span>
+        <!-- Project 4: CRM Logistics with AI Agent -->
+        <div class="project-card" style="margin-top: 0; margin-bottom: 12px;">
+          <div class="project-title">
+            <span>Logistics CRM with AI Integration <span style="font-weight: 500; color: var(--text-light);">(R&amp;D)</span></span>
+            <a class="project-website" href="https://crmlogistics.modoha.io.vn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">crmlogistics.modoha.io.vn</a>
+          </div>
+          <ul class="bullet-list">
+            <li>Developed modules for customer management, Sales Pipeline, quotations, bookings, shipping documents, freight tracking, and payments.</li>
+            <li>Built interconnected business workflows across sales, operations, and accounting departments.</li>
+            <li>Implemented RBAC authorization, Audit Logs, Dashboards, and KPI reporting.</li>
+            <li>Integrated AI Agent with the CRM system to support data queries and execute operational tasks via Tool Calling.</li>
+            <li>Built a Knowledge Base using RAG, Embedding, and Vector Search for AI data retrieval.</li>
+            <li>Orchestrated AI Agent steps using LangGraph, combined with permission checks and confirmation before executing data mutations.</li>
+            <li>Applied Background Jobs and Queue Workers to process asynchronous tasks.</li>
+            <li><strong>Tech Stack:</strong> NestJS, Next.js, PostgreSQL, Redis, Prisma, LangGraph, Docker, Nginx.</li>
+          </ul>
         </div>
-        <ul class="bullet-list">
-          <li>Developed admissions management modules: Leads, Follow-up schedules, students, parents, classes, enrollments, class transfers, and tuition payments.</li>
-          <li>Built counselor assignment, lead deduplication, automated notifications, and asynchronous queue processing with BullMQ &amp; Redis.</li>
-          <li>Implemented RBAC permissions, Login Logs, statistical reports, and Excel export (ExcelJS).</li>
-          <li>Designed JWT security with rotating Refresh Tokens (Argon2, Helmet).</li>
-          <li><strong>Tech Stack:</strong> NestJS, Next.js, PostgreSQL, Redis, Prisma, Tailwind CSS, shadcn/ui, Docker, Nginx.</li>
-        </ul>
-      </div>
 
       <!-- INNOCOM -->
       <div class="job-entry">
@@ -512,7 +536,7 @@
         <ul class="bullet-list">
           <li>Researched and implemented the “Smart Garden Monitoring &amp; Control System (HydroGarden)” project.</li>
           <li>Collected multi-parameter sensor data (temperature, humidity, light, soil moisture) stored in database; built a web app to remotely control hardware devices (water pumps, grow lights, servo valves).</li>
-          <li>Applied MQTT protocol for high-speed data exchange and integrated Over-The-Air (OTA) firmware updates without manual device access.</li>
+          <li>Used MQTT as a lightweight protocol for sensor data exchange and integrated Over-The-Air (OTA) firmware updates without manual device access.</li>
           <li><strong>Tech Stack:</strong> MQTT, Arduino IDE/C++, Node.js, JavaScript, MySQL, REST API.</li>
         </ul>
       </div>

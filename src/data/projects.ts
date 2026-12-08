@@ -1,8 +1,25 @@
 import { cv, type Language } from './profile';
 export type Category = 'AI' | 'CRM' | 'HRM' | '3D';
 export type Project = { id: string; title: string; category: Category; description: string; stack: string[]; features: string[]; art: string; liveUrl?: string; previewImage?: string; featuresLabel?: string };
-const ids = ['donbotify', 'logistics-crm', 'approvegram', 'edu-crm'];
-const types: Category[] = ['AI', 'CRM', 'HRM', 'CRM'];
+const projectCategories: Record<string, Category> = { donbotify: 'AI', 'logistics-crm': 'CRM', approvegram: 'HRM', 'edu-crm': 'CRM' };
+const projectLinks: Record<string, { liveUrl: string; previewImage: string }> = {
+  donbotify: {
+    liveUrl: 'https://donbotify.online/',
+    previewImage: '/images/projects/donbotify-home.png',
+  },
+  'logistics-crm': {
+    liveUrl: 'https://crmlogistics.modoha.io.vn/login',
+    previewImage: '/images/projects/crmlogistics-login.png',
+  },
+  approvegram: {
+    liveUrl: 'https://approve.modoha.io.vn',
+    previewImage: '/images/projects/approvegram-dashboard.png',
+  },
+  'edu-crm': {
+    liveUrl: 'https://crmedu.modoha.io.vn/',
+    previewImage: '/images/projects/crmedu-dashboard.png',
+  },
+};
 // Additional projects supplied separately from the two source CVs.
 const templeContent = {
   vi: {
@@ -27,7 +44,17 @@ const templeContent = {
   },
 };
 export function getProjects(language: Language): Project[] {
-  const cvProjects: Project[] = cv[language].projects.map((p, i) => ({ title: p.title, description: p.description, features: p.features, id: ids[i], category: types[i], stack: p.tech.split(', '), art: i === 0 ? 'ai' : 'crm', liveUrl: ids[i] === 'approvegram' ? 'https://approve.modoha.io.vn' : undefined, previewImage: ids[i] === 'approvegram' ? '/images/projects/approvegram-dashboard.png' : undefined }));
+  const cvProjects: Project[] = cv[language].projects.map(p => ({
+    title: p.title,
+    description: p.description,
+    features: p.features,
+    id: p.id,
+    category: projectCategories[p.id],
+    stack: p.tech.split(', '),
+    art: p.id === 'donbotify' ? 'ai' : 'crm',
+    ...projectLinks[p.id],
+    liveUrl: p.liveUrl || projectLinks[p.id]?.liveUrl,
+  }));
   return [...cvProjects, {
     id: 'mot-ngay-di-chua',
     ...templeContent[language],

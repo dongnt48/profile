@@ -293,3 +293,12 @@
     .reading-mode .desktop-icons { gap: 4px; }
     .reading-mode .desktop .window-titlebar { padding-left: 18px; }
 }
+
+/* Inline experience disclosure: compact timeline until the reader opens a card. */
+.desktop .experience-summary{display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;list-style:none;min-height:44px}
+.desktop .experience-summary::-webkit-details-marker{display:none}
+.desktop .experience-summary:focus-visible{outline:2px solid #2584c4;outline-offset:8px;border-radius:6px}
+.desktop .experience-chevron{flex-shrink:0;color:#4c7493;transition:transform .18s ease}
+.desktop .experience-card[open] .experience-chevron{transform:rotate(180deg)}
+.desktop .experience-details{margin-top:20px;border-top:1px solid #dce8f2;padding-top:4px}
+@media(prefers-reduced-motion:reduce){.desktop .experience-chevron{transition:none}}

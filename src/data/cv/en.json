@@ -4,7 +4,7 @@
     "role": "Software Developer",
     "email": "dongnt48@gmail.com",
     "phone": "0847793939",
-    "location": "An Giang / Ho Chi Minh City",
+    "location": "Can Tho / Ho Chi Minh City",
     "availability": "Remote / On-site",
     "links": [
       {
@@ -23,7 +23,7 @@
   "skills": [
     {
       "group": "Backend",
-      "text": "Node.js, NestJS (RESTful API), PHP (Laravel, CodeIgniter, Vtiger Core)."
+      "text": "PHP (Vtiger Core, CodeIgniter, Laravel). Node.js, NestJS (RESTful API)."
     },
     {
       "group": "Frontend",
@@ -48,7 +48,9 @@
   ],
   "projects": [
     {
-      "title": "DonBotify — Omnichannel AI Chatbot & Customer Support SaaS",
+      "id": "donbotify",
+      "title": "DonBotify — Omnichannel AI Chatbot SaaS",
+      "liveUrl": "https://donbotify.online/",
       "description": "Architected a multi-shop and multi-chatbot platform with isolated configurations, data, and knowledge bases.",
       "tech": "NestJS REST API, Next.js, PostgreSQL, Redis, Socket.IO",
       "features": [
@@ -59,7 +61,36 @@
       ]
     },
     {
-      "title": "CRM Logistics with AI Agent Integration (R&D)",
+      "id": "edu-crm",
+      "title": "EDU CRM — Admissions Management System",
+      "liveUrl": "https://crmedu.modoha.io.vn/",
+      "description": "Developed admissions management modules: Leads, Follow-up schedules, students, parents, classes, enrollments, class transfers, and tuition payments.",
+      "tech": "NestJS, Next.js, PostgreSQL, Redis, Prisma, Tailwind CSS, shadcn/ui, Docker, Nginx",
+      "features": [
+        "Developed admissions management modules: Leads, Follow-up schedules, students, parents, classes, enrollments, class transfers, and tuition payments.",
+        "Built counselor assignment, lead deduplication, automated notifications, and asynchronous queue processing with BullMQ & Redis.",
+        "Implemented RBAC permissions, Login Logs, statistical reports, and Excel export.",
+        "Implemented JWT authentication with refresh token rotation and token hashing before storage."
+      ]
+    },
+    {
+      "id": "approvegram",
+      "title": "ApproveGram — HRM & Approvals (R&D)",
+      "liveUrl": "http://approve.modoha.io.vn/",
+      "description": "Designed and developed HRM modules: employees, departments, work shifts, task assignment, daily reports, and Webhook-based attendance tracking.",
+      "tech": "NestJS, React, PostgreSQL, Prisma, Telegram Bot & Mini App",
+      "features": [
+        "Designed and developed HRM modules: employees, departments, work shifts, task assignment, daily reports, and Webhook-based attendance tracking.",
+        "Built a Workflow Engine supporting visual node-based flow configuration, conditional branching, multi-step approvals, notifications, and business data updates.",
+        "Developed payroll calculation module based on attendance records, overtime, allowances, and deductions.",
+        "Integrated Telegram Bot and Mini App enabling staff to check in, submit requests, manage tasks, view payslips, and interact directly with approval steps.",
+        "Designed RBAC permissions, JWT + Argon2 security, and Rate Limiting."
+      ]
+    },
+    {
+      "id": "logistics-crm",
+      "title": "Logistics CRM with AI Integration (R&D)",
+      "liveUrl": "https://crmlogistics.modoha.io.vn/",
       "description": "Developed modules for customer management, Sales Pipeline, quotations, bookings, shipping documents, freight tracking, and payments.",
       "tech": "NestJS, Next.js, PostgreSQL, Redis, Prisma, LangGraph, Docker, Nginx",
       "features": [
@@ -70,29 +101,6 @@
         "Built a Knowledge Base using RAG, Embedding, and Vector Search for AI data retrieval.",
         "Orchestrated AI Agent steps using LangGraph, combined with permission checks and confirmation before executing data mutations.",
         "Applied Background Jobs and Queue Workers to process asynchronous tasks."
-      ]
-    },
-    {
-      "title": "ApproveGram — HRM & Workflow Approval System (R&D)",
-      "description": "Designed and developed HRM modules: employees, departments, work shifts, task assignment, daily reports, and Webhook-based attendance tracking.",
-      "tech": "NestJS, React, PostgreSQL, Prisma, Telegram Bot & Mini App, Swagger",
-      "features": [
-        "Designed and developed HRM modules: employees, departments, work shifts, task assignment, daily reports, and Webhook-based attendance tracking.",
-        "Built a Workflow Engine supporting visual node-based flow configuration, conditional branching, multi-step approvals, notifications, and business data updates.",
-        "Developed payroll calculation module based on attendance records, overtime, allowances, and deductions.",
-        "Integrated Telegram Bot and Mini App enabling staff to check in, submit requests, manage tasks, view payslips, and interact directly with approval steps.",
-        "Designed RBAC permissions, JWT + Argon2 security, and Rate Limiting."
-      ]
-    },
-    {
-      "title": "EDU CRM — Admissions Management System",
-      "description": "Developed admissions management modules: Leads, Follow-up schedules, students, parents, classes, enrollments, class transfers, and tuition payments.",
-      "tech": "NestJS, Next.js, PostgreSQL, Redis, Prisma, Tailwind CSS, shadcn/ui, Docker, Nginx",
-      "features": [
-        "Developed admissions management modules: Leads, Follow-up schedules, students, parents, classes, enrollments, class transfers, and tuition payments.",
-        "Built counselor assignment, lead deduplication, automated notifications, and asynchronous queue processing with BullMQ & Redis.",
-        "Implemented RBAC permissions, Login Logs, statistical reports, and Excel export (ExcelJS).",
-        "Designed JWT security with rotating Refresh Tokens (Argon2, Helmet)."
       ]
     }
   ],
@@ -148,7 +156,7 @@
       "achievements": [
         "Researched and implemented the “Smart Garden Monitoring & Control System (HydroGarden)” project.",
         "Collected multi-parameter sensor data (temperature, humidity, light, soil moisture) stored in database; built a web app to remotely control hardware devices (water pumps, grow lights, servo valves).",
-        "Applied MQTT protocol for high-speed data exchange and integrated Over-The-Air (OTA) firmware updates without manual device access.",
+        "Used MQTT as a lightweight protocol for sensor data exchange and integrated Over-The-Air (OTA) firmware updates without manual device access.",
         "Tech Stack: MQTT, Arduino IDE/C++, Node.js, JavaScript, MySQL, REST API."
       ]
     }
